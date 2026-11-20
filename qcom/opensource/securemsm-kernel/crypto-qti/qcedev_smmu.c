@@ -3,7 +3,7 @@
  * Qti (or) Qualcomm Technologies Inc CE device driver.
  *
  * Copyright (c) 2018-2021, The Linux Foundation. All rights reserved.
- * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
 #include <linux/dma-mapping.h>
@@ -350,11 +350,11 @@ int qcedev_check_and_map_buffer(void *handle,
 	}
 
 	if (!found) {
-		/* Add buffer mapping information to regd buffer list */
-		mutex_lock(&qce_hndl->registeredbufs.lock);
-		list_add_tail(&binfo->list, &qce_hndl->registeredbufs.list);
-		mutex_unlock(&qce_hndl->registeredbufs.lock);
-	}
+                /* Add buffer mapping information to regd buffer list */
+                mutex_lock(&qce_hndl->registeredbufs.lock);
+                list_add_tail(&binfo->list, &qce_hndl->registeredbufs.list);
+                mutex_unlock(&qce_hndl->registeredbufs.lock);
+        }
 
 	/* return the mapped virtual address adjusted by offset */
 	*vaddr += offset;
