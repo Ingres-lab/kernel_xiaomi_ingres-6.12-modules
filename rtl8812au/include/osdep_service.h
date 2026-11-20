@@ -778,4 +778,17 @@ int hexstr2bin(const char *hex, u8 *buf, size_t len);
 #error "NOT DEFINE \"rtw_sprintf\"!!"
 #endif /* !PLATFORM_LINUX */
 
+#ifdef RTW_GKI_NO_FILE_IO
+/*
+ * GKI: vendor modules may not import filp_open/kernel_read/kernel_write
+ * (build/kernel/abi/symbols.deny). Every file the driver opens (efuse map,
+ * PHY parameter files, wifimac, wpa_supplicant.conf) is optional, so fail
+ * the open and let it fall back to its built-in tables.
+ */
+#include <linux/fs.h>
+#define filp_open(path, flags, mode)	((void)(path), ERR_PTR(-EPERM))
+#define kernel_read(f, b, n, p)		((void)(f), (ssize_t)-EPERM)
+#define kernel_write(f, b, n, p)	((void)(f), (ssize_t)-EPERM)
+#endif
+
 #endif

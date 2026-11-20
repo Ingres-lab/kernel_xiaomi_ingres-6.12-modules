@@ -472,6 +472,7 @@ ddk_module(
         "-DCONFIG_RTL8814A",
         "-DCONFIG_MP_INCLUDED",
         "-DCONFIG_EFUSE_CONFIG_FILE",
+        "-DRTW_GKI_NO_FILE_IO",
         "-DEFUSE_MAP_PATH=\\\"/system/etc/wifi/wifi_efuse_88XXau.map\\\"",
         "-DWIFIMAC_PATH=\\\"/data/wifimac.txt\\\"",
         "-DCONFIG_LOAD_PHY_PARA_FROM_FILE",
