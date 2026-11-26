@@ -2284,6 +2284,12 @@ static int add_display_components(struct device *dev,
 			if (!node)
 				break;
 
+			/* a disabled display (e.g. DP) never registers its component */
+			if (!of_device_is_available(node)) {
+				of_node_put(node);
+				continue;
+			}
+
 			component_match_add(dev, matchptr, compare_of, node);
 		}
 
