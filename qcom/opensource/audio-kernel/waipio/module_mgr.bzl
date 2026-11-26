@@ -93,6 +93,9 @@ def _define_target_modules(target, variant, registry, modules, product = None, c
 
     ddk_module(
         name = "{}_modules".format(rule_prefix),
+        # Qualcomm vendor Kconfig (QCOM_PDR_HELPERS, QCOM_RPROC_COMMON, ...): without it
+        # IS_ENABLED() is false and pdr.h/qcom_rproc.h compile their NULL stubs (as dsp-kernel/waipio)
+        config = soc_label("{}_{}_config".format(target, variant)),
         kernel_build = soc_label("{}_{}_base_kernel".format(target, variant)),
         deps = submodule_rules
     )

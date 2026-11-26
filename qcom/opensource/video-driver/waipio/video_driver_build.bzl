@@ -92,6 +92,8 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
             out = "{}.ko".format(module.name),
             deps = headers + all_module_deps + _get_kernel_build_module_deps(module, options, formatter),
             local_defines = options.keys(),
+            # Qualcomm vendor Kconfig, so IS_ENABLED() sees QCOM_* options (as dsp-kernel/waipio)
+            config = "//vendor/xiaomi/sm8450:waipio_perf_config",
             kernel_build = kernel_build_label,
         )
         all_module_rules.append(rule_name)
