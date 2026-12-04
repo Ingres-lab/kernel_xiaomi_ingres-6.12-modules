@@ -330,3 +330,6 @@ CONFIG_WMI_STA_SUPPORT=y
 # 6.12: host-side options the 6.12 QCA6490 configs set (target_if MLME is required to link)
 CONFIG_QCA_TARGET_IF_MLME=y
 CONFIG_WLAN_HOST_ARCH_ARM=y
+# QCA6490 v2 silicon (ingres enumerates major ver 2); the Kconfig default 1
+# makes cnss2 reject the host driver ("built for chip ver 0x1")
+CONFIG_CHIP_VERSION=2
