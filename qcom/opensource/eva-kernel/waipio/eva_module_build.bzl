@@ -112,7 +112,7 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
             out = "{}.ko".format(module.name),
 			# Neo: with submodules the DDK Kconfig never sees QCOM_LLCC (vendor =m), so
 			# IS_ENABLED(CONFIG_QCOM_LLCC) picked the NULL llcc_slice_getd() stub
-			copts = ["-Wno-format","-Wno-array-bounds","-DCONFIG_QCOM_LLCC_MODULE=1","-DCONFIG_QCOM_MDT_LOADER_MODULE=1","-DCONFIG_QCOM_SCM_MODULE=1","-DCONFIG_QCOM_MEM_BUF_MODULE=1","-DCONFIG_QCOM_IOMMU_UTIL_MODULE=1"],
+			copts = ["-Wno-format","-Wno-array-bounds","-DCONFIG_QCOM_LLCC_MODULE=1","-DCONFIG_QCOM_MDT_LOADER_MODULE=1","-DCONFIG_QCOM_SCM_MODULE=1","-DCONFIG_QCOM_MEM_BUF_MODULE=1","-DCONFIG_QCOM_MEM_BUF_DEV_MODULE=1","-DCONFIG_QCOM_MEM_BUF_GH=1","-DCONFIG_QCOM_MEM_BUF_DEV_GH=1","-DCONFIG_QCOM_IOMMU_UTIL_MODULE=1"],
             deps = headers + _get_kernel_build_module_deps(module, options, formatter),
             local_defines = options.keys(),
         )
