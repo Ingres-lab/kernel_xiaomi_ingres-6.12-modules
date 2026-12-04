@@ -49,7 +49,8 @@ struct kgsl_regmap {
 	 */
 	struct resource *base;
 	/** @region: Array of regions for this regmap */
-	struct kgsl_regmap_region region[5];
+	/* Neo: 6 = kgsl, cx_dbgc, cx_misc, isense_cntl, gmu, gmu_ao_blk_dec0 (gen7 waipio) */
+	struct kgsl_regmap_region region[6];
 	/** @count: Number of active regions in @region */
 	int count;
 	/** @use_relaxed: To use relaxed variant of IO access API */
