@@ -1467,6 +1467,26 @@ static int _sde_cp_crtc_cache_blob_property(struct drm_crtc *crtc,
 		DRM_ERROR("invalid blob id %lld feature %d\n", val, prop_node->feature);
 		return -EINVAL;
 	}
+	/*
+	 * Neo: HALs built against the pre-6.12 UAPI send IGC/PGC LUTs without
+	 * the appended 3 x 128 "extended" entries. The old layout is a prefix
+	 * of the new one, so zero-pad such blobs instead of rejecting them.
+	 */
+	if ((prop_node->feature == SDE_CP_CRTC_DSPP_IGC ||
+	     prop_node->feature == SDE_CP_CRTC_DSPP_GC) &&
+	    blob->length + 3 * 128 * sizeof(__u32) == prop_node->prop_blob_sz) {
+		struct drm_property_blob *pad;
+
+		pad = drm_property_create_blob(crtc->dev, prop_node->prop_blob_sz, NULL);
+		if (IS_ERR(pad)) {
+			drm_property_blob_put(blob);
+			return PTR_ERR(pad);
+		}
+		memset(pad->data, 0, pad->length);
+		memcpy(pad->data, blob->data, blob->length);
+		drm_property_blob_put(blob);
+		blob = pad;
+	}
 	if (blob->length != prop_node->prop_blob_sz) {
 		DRM_ERROR("invalid blob len %zd exp %d feature %d\n",
 		    blob->length, prop_node->prop_blob_sz, prop_node->feature);
