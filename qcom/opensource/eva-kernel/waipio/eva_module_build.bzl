@@ -93,6 +93,9 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
         "//vendor/xiaomi/sm8450:{}/drivers/soc/qcom/mdt_loader".format(kernel_build),
         "//vendor/xiaomi/sm8450:{}/drivers/soc/qcom/socinfo".format(kernel_build),
         "//vendor/xiaomi/sm8450:{}/drivers/iommu/qcom_iommu_util".format(kernel_build),
+        # Neo: without it EVA's DDK config has QCOM_LLCC unset, llcc_slice_getd()
+        # is the NULL stub and EVA core init fails (CamX EVANode crash)
+        "//vendor/xiaomi/sm8450:{}/drivers/soc/qcom/llcc-qcom".format(kernel_build),
     ] + registry.hdrs
     all_module_rules = []
 
@@ -107,7 +110,9 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
             name = rule_name,
             srcs = module_srcs,
             out = "{}.ko".format(module.name),
-			copts = ["-Wno-format","-Wno-array-bounds"],
+			# Neo: with submodules the DDK Kconfig never sees QCOM_LLCC (vendor =m), so
+			# IS_ENABLED(CONFIG_QCOM_LLCC) picked the NULL llcc_slice_getd() stub
+			copts = ["-Wno-format","-Wno-array-bounds","-DCONFIG_QCOM_LLCC_MODULE=1","-DCONFIG_QCOM_MDT_LOADER_MODULE=1","-DCONFIG_QCOM_SCM_MODULE=1","-DCONFIG_QCOM_MEM_BUF_MODULE=1","-DCONFIG_QCOM_IOMMU_UTIL_MODULE=1"],
             deps = headers + _get_kernel_build_module_deps(module, options, formatter),
             local_defines = options.keys(),
         )
