@@ -3528,7 +3528,9 @@ static void _dspp_spr_install_property(struct drm_crtc *crtc)
 		break;
 	}
 
-	_dspp_spr_dither_install_property(crtc);
+	/* SPR dither is an optional sub-block (absent on waipio) */
+	if (test_bit(SDE_DSPP_SPR_DITHER, &kms->catalog->dspp[0].features))
+		_dspp_spr_dither_install_property(crtc);
 }
 
 static void _lm_gc_install_property(struct drm_crtc *crtc)
