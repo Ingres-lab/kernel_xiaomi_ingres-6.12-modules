@@ -857,7 +857,7 @@ bool cnss_ipa_wlan_shared_smmu_supported(struct device *dev)
 	ipa_wlan_smmu_node = of_find_compatible_node(NULL, NULL,
 						     "qcom,ipa-smmu-wlan-cb");
 	if (!ipa_wlan_smmu_node) {
-		cnss_pr_err("ipa-smmu-wlan-cb not enabled");
+		cnss_pr_dbg("ipa-smmu-wlan-cb not enabled");
 		return false;
 	}
 
@@ -866,7 +866,8 @@ bool cnss_ipa_wlan_shared_smmu_supported(struct device *dev)
 	of_node_put(ipa_wlan_smmu_node);
 
 	if (!ipa_iommu_group_node) {
-		cnss_pr_err("Unable to get ipa iommu group phandle");
+		/* optional IPA/WLAN shared CB; absent on waipio = capability off */
+		cnss_pr_dbg("Unable to get ipa iommu group phandle");
 		return false;
 	}
 	of_node_put(ipa_iommu_group_node);
