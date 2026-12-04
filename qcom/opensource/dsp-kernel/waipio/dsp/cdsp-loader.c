@@ -258,8 +258,7 @@ static int cdsp_loader_probe(struct platform_device *pdev)
 	rproc_phandle = be32_to_cpup(prop->value);
 	cdsp = rproc_get_by_phandle(rproc_phandle);
 	if (!cdsp) {
-		dev_err(&pdev->dev, "%s: rproc not found\n", __func__);
-		return -EPROBE_DEFER;
+		return dev_err_probe(&pdev->dev, -EPROBE_DEFER, "%s: rproc not found\n", __func__);
 	}
 
 	ret = cdsp_loader_init_sysfs(pdev);
