@@ -2582,7 +2582,8 @@ static int msm_asoc_machine_probe(struct platform_device *pdev)
 	return 0;
 err:
 	devm_kfree(&pdev->dev, pdata);
-	printk("<%s><%d>: X, failed.\n", __func__, __LINE__);
+	if (ret != -EPROBE_DEFER)
+		printk("<%s><%d>: X, failed.\n", __func__, __LINE__);
 #if IS_ENABLED(CONFIG_MIEV)
 	if (ret != -EPROBE_DEFER) {
 		dev_dbg(&pdev->dev,
