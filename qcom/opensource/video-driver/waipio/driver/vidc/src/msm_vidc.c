@@ -162,7 +162,7 @@ int msm_vidc_query_ctrl(void *instance, struct v4l2_queryctrl *q_ctrl)
 
 	ctrl = v4l2_ctrl_find(&inst->ctrl_handler, q_ctrl->id);
 	if (!ctrl) {
-		i_vpr_e(inst, "%s: get_ctrl failed for id %d\n",
+		i_vpr_l(inst, "%s: unsupported ctrl id %#x\n",
 			__func__, q_ctrl->id);
 		return -EINVAL;
 	}
@@ -193,7 +193,7 @@ int msm_vidc_query_menu(void *instance, struct v4l2_querymenu *qmenu)
 
 	ctrl = v4l2_ctrl_find(&inst->ctrl_handler, qmenu->id);
 	if (!ctrl) {
-		i_vpr_e(inst, "%s: get_ctrl failed for id %d\n",
+		i_vpr_l(inst, "%s: unsupported ctrl id %#x\n",
 			__func__, qmenu->id);
 		return -EINVAL;
 	}
