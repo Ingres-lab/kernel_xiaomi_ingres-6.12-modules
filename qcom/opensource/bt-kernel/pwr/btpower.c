@@ -1652,7 +1652,7 @@ static int get_gpio_dt_pinfo(struct platform_device *pdev)
 		of_get_named_gpio(child,
 					"qcom,bt-reset-gpio", 0);
 	if (pwr_data->bt_gpio_sys_rst < 0)
-		pr_warn("bt-reset-gpio not provided in devicetree\n");
+		pr_debug("bt-reset-gpio not provided in devicetree\n");
 
 	pwr_data->wl_gpio_sys_rst =
 		of_get_named_gpio(child,
@@ -1672,25 +1672,25 @@ static int get_gpio_dt_pinfo(struct platform_device *pdev)
 		of_get_named_gpio(child,
 					"qcom,bt-sw-ctrl-gpio",  0);
 	if (pwr_data->bt_gpio_sw_ctrl < 0)
-		pr_warn("bt-sw-ctrl-gpio not provided in devicetree\n");
+		pr_debug("bt-sw-ctrl-gpio not provided in devicetree\n");
 
 	pwr_data->bt_gpio_fmd_clk_ctrl  =
 		of_get_named_gpio(child,
 					"qcom,bt-fmd-clk-gpio",  0);
 	if (pwr_data->bt_gpio_fmd_clk_ctrl < 0)
-		pr_warn("bt-fmd-clk-gpio not provided in devicetree\n");
+		pr_debug("bt-fmd-clk-gpio not provided in devicetree\n");
 
 	ret = of_property_read_u32(child, "mpm_wake_set_gpios", &pwr_data->sw_cntrl_gpio);
 
 	if (ret) {
-		pr_warn("sw_cntrl-gpio not provided in devicetree\n");
+		pr_debug("sw_cntrl-gpio not provided in devicetree\n");
 	}
 
 	if (!IS_ERR(pinctrl1)) {
 		sw_ctrl = pinctrl_lookup_state(pinctrl1, "sw_ctrl");
 		if (IS_ERR_OR_NULL(sw_ctrl)) {
 			ret = PTR_ERR(sw_ctrl);
-			pr_err("Failed to get sw_ctrl state, err = %d\n", ret);
+			pr_debug("no sw_ctrl pinctrl state (%d)\n", ret);
 		} else {
 			ret = pinctrl_select_state(pinctrl1, sw_ctrl);
 			if (ret)
@@ -1702,7 +1702,7 @@ static int get_gpio_dt_pinfo(struct platform_device *pdev)
 			if (pwr_data->is_multi_tech_soc_dt ) {
 				bt_en = pinctrl_lookup_state(pinctrl1, "bt_uwb_en");
 			} else {
-				pr_err("Failed to get bt_en state, err = %d\n", ret);
+				pr_debug("no bt_en pinctrl state (%d)\n", ret);
 			}
 		}
 		if (!IS_ERR_OR_NULL(bt_en)) {
@@ -1717,13 +1717,13 @@ static int get_gpio_dt_pinfo(struct platform_device *pdev)
 	pwr_data->bt_gpio_debug  = of_get_named_gpio(child,
 							"qcom,bt-debug-gpio", 0);
 	if (pwr_data->bt_gpio_debug < 0)
-		pr_warn("bt-debug-gpio not provided in devicetree\n");
+		pr_debug("bt-debug-gpio not provided in devicetree\n");
 
 	pwr_data->xo_gpio_clk =
 		of_get_named_gpio(child,
 					"qcom,xo-clk-gpio", 0);
 	if (pwr_data->xo_gpio_clk < 0)
-		pr_warn("xo-clk-gpio not provided in devicetree\n");
+		pr_debug("xo-clk-gpio not provided in devicetree\n");
 
 #ifdef CONFIG_MSM_BT_OOBS
 	pwr_data->bt_gpio_dev_wake =
@@ -1982,9 +1982,9 @@ static int bt_power_probe(struct platform_device *pdev)
 		devm_nvmem_cell_get(devi, "fmd_set");
 	if (IS_ERR(pwr_data->nvmem_cell_fmd_set)) {
 		rc = PTR_ERR(pwr_data->nvmem_cell_fmd_set);
-		pr_err("%s:Failed to get fmd_set nvmem-cells %d\n",
+		pr_info("%s: no fmd_set nvmem cell (%d), FMD off\n",
 			__func__, rc);
-		pr_err("%s:Skip, Reading of other 2 Cells have no use\n",
+		pr_debug("%s: skipping the other FMD cells\n",
 			__func__);
 		pwr_data->nvmem_cell_fmd_chg_pon =
 			pwr_data->nvmem_cell_fmd_set;
@@ -3493,7 +3493,7 @@ int btpower_aop_mbox_init(struct platform_pwr_data *pdata)
 // ret = of_find_property(pdata->pdev->dev.of_node, "qcom,qmp", NULL);
 	pdata->qmp = qmp_get(&pdata->pdev->dev);
 	if (IS_ERR(pdata->qmp)) {
-		pr_err("%s: failed to get qmp\n", __func__);
+		pr_info("%s: no AOP qmp mailbox, skipping IPA vreg votes\n", __func__);
 		return PTR_ERR(pdata->qmp);
 	}
 	ret = of_property_read_string(pdata->pdev->dev.of_node,
